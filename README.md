@@ -1,23 +1,45 @@
-# Task Manager (React, Node.js, Socket.IO)
+# Task Manager App
 
-Fitur: papan Kanban, drag & drop (mouse dan sentuh), label, filter, dan sinkronisasi real-time.
+Aplikasi papan Kanban dengan drag & drop, label, dan sinkronisasi real-time.
 
-## Menjalankan (Node.js 20+)
-    npm run setup
-    npm run dev
+## Fitur
+- Tambah, ubah, dan hapus tugas
+- Drag & drop antar kolom (mouse dan sentuh)
+- Label (bug, fitur, desain, urgent) dan filter
+- Sinkronisasi real-time antar tab dan pengguna
+- Indikator status koneksi dan jumlah koneksi online
+
+## Teknologi
+- Frontend: React, Vite, @hello-pangea/dnd
+- Backend: Node.js, Express, Socket.IO
+- Penyimpanan: file JSON
+
+## Menjalankan
+Butuh Node.js 20 ke atas.
+
+```bash
+git clone https://github.com/ordo666/task-manager.git
+cd task-manager
+npm run setup
+npm run dev
+```
+
 Buka http://localhost:5173 di dua tab untuk mencoba sinkronisasi.
 
-## Struktur
-- server/index.js : Express + Socket.IO, data disimpan di server/data.json
-- client/src/App.jsx : antarmuka React
-
-## Event Socket.IO
-- Klien ke server: task:create, task:update, task:move, task:delete
-- Server ke klien: board (seluruh papan), online (jumlah koneksi)
+## Cara Kerja
+1. Klien mengirim aksi (`task:create`, `task:update`, `task:move`, `task:delete`).
+2. Server memvalidasi, memperbarui data, lalu menyimpannya.
+3. Server menyiarkan papan terbaru ke semua klien lewat event `board`.
 
 ## Konfigurasi
-- Server: PORT, CLIENT_ORIGIN
-- Klien: VITE_SERVER_URL
+| Variabel | Bagian | Default |
+|---|---|---|
+| `PORT` | server | `4000` |
+| `CLIENT_ORIGIN` | server | `http://localhost:5173` |
+| `VITE_SERVER_URL` | client | `http://localhost:4000` |
 
-## Sebelum dipakai publik
-Belum ada autentikasi. Tambahkan login, rate limit, dan database (mis. PostgreSQL atau MongoDB).
+## Rencana Pengembangan
+- [ ] Login pengguna
+- [ ] Database (MongoDB atau PostgreSQL)
+- [ ] Tenggat waktu
+- [ ] Banyak papan

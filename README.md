@@ -1,4 +1,5 @@
 # Task Manager App
+![Tampilan aplikasi](screenshot.png)
 
 Aplikasi papan Kanban dengan drag & drop, label, dan sinkronisasi real-time.
 

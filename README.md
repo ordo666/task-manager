@@ -1,5 +1,6 @@
 # Task Manager App
 ![Tampilan aplikasi](screenshot.png)
+**Demo:** https://warm-tapioca-ebfb5e.netlify.app
 
 Aplikasi papan Kanban dengan drag & drop, label, dan sinkronisasi real-time.
 

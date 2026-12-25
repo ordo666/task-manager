@@ -1,0 +1,7 @@
+{
+  "name": "server",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node --watch-path=index.js index.js", "start": "node index.js" },
+  "dependencies": { "express": "^4.21.2", "socket.io": "^4.8.1" }
+}
